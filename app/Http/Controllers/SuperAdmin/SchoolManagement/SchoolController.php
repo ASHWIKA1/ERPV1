@@ -17,28 +17,31 @@ class SchoolController extends Controller
      */
     public function schoolList(Request $request)
     {
-        $query = SmSchool::query();
+        $query = SmSchool::query()
+            ->leftJoin('sm_states', 'sm_schools.state_id', '=', 'sm_states.id')
+            ->leftJoin('sm_cities', 'sm_schools.city_id', '=', 'sm_cities.id')
+            ->select('sm_schools.*', 'sm_states.name as state_name', 'sm_cities.name as city_name');
 
         // Hierarchy Scoping: Restrict Super Admins to their assigned school group if present
         if (session()->has('assigned_school_group_id')) {
-            $query->where('school_group_id', session('assigned_school_group_id'));
+            $query->where('sm_schools.school_group_id', session('assigned_school_group_id'));
         }
 
         // Apply filters
         if ($request->filled('status')) {
-            $query->where('active_status', $request->status == 'active' ? 1 : 0);
+            $query->where('sm_schools.active_status', $request->status == 'active' ? 1 : 0);
         }
 
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
-                $q->where('school_name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%");
+                $q->where('sm_schools.school_name', 'like', "%{$search}%")
+                  ->orWhere('sm_schools.email', 'like', "%{$search}%")
+                  ->orWhere('sm_schools.phone', 'like', "%{$search}%");
             });
         }
 
-        $schools = $query->orderBy('id', 'desc')->paginate(20);
+        $schools = $query->orderBy('sm_schools.id', 'desc')->paginate(20);
 
         return view('backEnd.superAdmin.schools.index', compact('schools'));
     }

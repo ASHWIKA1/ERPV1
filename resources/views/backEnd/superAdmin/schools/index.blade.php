@@ -25,6 +25,7 @@
                 <th>School Name</th>
                 <th>Email</th>
                 <th>Phone</th>
+                <th>Location</th>
                 <th>Status</th>
                 <th>Actions</th>
             </tr>
@@ -37,6 +38,7 @@
                     <td style="color: var(--sa-text-primary); font-weight: 500;">{{ $school->school_name }}</td>
                     <td>{{ $school->email }}</td>
                     <td>{{ $school->phone ?? 'N/A' }}</td>
+                    <td>{{ $school->city_name ? $school->city_name . ', ' : '' }}{{ $school->state_name ?? 'N/A' }}</td>
                     <td>
                         @if($school->active_status)
                             <span class="sa-badge sa-badge-success">Active</span>
