@@ -179,24 +179,33 @@
                     url: "{{ route('public.ajax-get-cities') }}",
                     type: "GET",
                     data: { state_id: state_id },
-                    success: function(data) {
-                        citySelect.empty().append('<option value="">Select District</option>');
+                    dataType: 'text', // Force text to handle whitespace manually
+                    success: function(rawResponse) {
+                        console.log("Geographic Debug: Received Response", { raw: rawResponse });
                         
-                        // Rescue stringified JSON if response has leading whitespace
-                        if (typeof data === 'string') {
-                            try { data = $.parseJSON($.trim(data)); } catch (e) {}
+                        citySelect.empty().append('<option value="">Select District</option>');
+                        let data = [];
+                        
+                        try {
+                            // Trim and parse manually to skip any stray server whitespace
+                            const cleanJson = $.trim(rawResponse);
+                            data = JSON.parse(cleanJson);
+                            console.log("Geographic Debug: Parsed Data", data);
+                        } catch (e) {
+                            console.error("Geographic Debug: Parse Failed", e);
                         }
 
                         if (data && data.length > 0) {
                             $.each(data, function(key, value) {
                                 citySelect.append('<option value="' + value.id + '">' + value.name + '</option>');
                             });
+                        } else {
+                            console.warn("Geographic Debug: No districts found in response");
                         }
                         initSelect2('#city_id');
                     },
                     error: function(xhr, status, error) {
-                        console.error("AJAX Error: ", status, error);
-                        // Fallback if the full route fails - try absolute manually
+                        console.error("Geographic Debug: AJAX Error", { status, error, response: xhr.responseText });
                         if (status !== "abort") {
                             citySelect.empty().append('<option value="">Error loading</option>');
                         }

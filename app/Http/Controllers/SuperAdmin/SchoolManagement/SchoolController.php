@@ -268,6 +268,9 @@ class SchoolController extends Controller
             ->orderBy('name', 'asc')
             ->get(['id', 'name']);
         
+        // Clean output buffer to prevent stray whitespace from other files
+        if (ob_get_length()) ob_clean();
+        
         return response()->json($cities);
     }
 
@@ -299,7 +302,7 @@ class SchoolController extends Controller
 
             $school->update($request->only([
                 'school_name', 'email', 'phone', 'address', 'domain', 'custom_domain',
-                'state_id', 'city_id', 'latitude', 'longitude'
+                'state_id', 'city_id'
             ]));
 
             SuperAdminAuditLog::log(
