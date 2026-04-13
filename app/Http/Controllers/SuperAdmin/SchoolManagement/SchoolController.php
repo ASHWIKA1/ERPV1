@@ -80,7 +80,8 @@ class SchoolController extends Controller
         $request->validate([
             'school_name' => 'required|string|max:200',
             'email' => 'required|email|max:200',
-            'phone' => 'nullable|string|max:20',
+            'primary_phone' => 'nullable|string|max:20',
+            'secondary_phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:500',
             'domain' => 'required|string|max:191|unique:sm_schools,domain',
             'custom_domain' => 'nullable|string|max:191|unique:sm_schools,custom_domain',
@@ -96,7 +97,8 @@ class SchoolController extends Controller
             $data = [
                 'school_name' => $request->school_name,
                 'email' => $request->email,
-                'phone' => $request->phone,
+                'phone' => $request->primary_phone,
+                'secondary_phone' => $request->secondary_phone,
                 'address' => $request->address,
                 'domain' => $request->domain,
                 'custom_domain' => $request->custom_domain,
@@ -291,7 +293,8 @@ class SchoolController extends Controller
         $request->validate([
             'school_name' => 'required|string|max:200',
             'email' => 'required|email|max:200',
-            'phone' => 'nullable|string|max:20',
+            'primary_phone' => 'nullable|string|max:20',
+            'secondary_phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:500',
             'domain' => 'nullable|string|max:191|unique:sm_schools,domain,' . $id,
             'custom_domain' => 'nullable|string|max:191|unique:sm_schools,custom_domain,' . $id,
@@ -303,10 +306,15 @@ class SchoolController extends Controller
             $currentAdmin = Auth::guard('superadmin')->user();
             $oldValues = $school->toArray();
 
-            $school->update($request->only([
-                'school_name', 'email', 'phone', 'address', 'domain', 'custom_domain',
-                'state_id', 'city_id'
-            ]));
+            $school->update([
+                'school_name' => $request->school_name,
+                'email' => $request->email,
+                'phone' => $request->primary_phone,
+                'secondary_phone' => $request->secondary_phone,
+                'address' => $request->address,
+                'domain' => $request->domain,
+                'custom_domain' => $request->custom_domain,
+            ]);
 
             SuperAdminAuditLog::log(
                 $currentAdmin->id,

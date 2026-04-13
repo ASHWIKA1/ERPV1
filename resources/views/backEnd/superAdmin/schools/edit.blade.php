@@ -51,16 +51,37 @@
                     @error('school_name') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
                 </div>
             </div>
+
+            <!-- Email & Static Row (Admin info) -->
             <div class="col-md-6">
                 <div class="sa-form-group">
                     <label class="sa-form-label">Email *</label>
                     <input type="email" name="email" class="sa-form-control" value="{{ old('email', $school->email) }}" required>
+                    @error('email') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="sa-form-group">
-                    <label class="sa-form-label">Phone</label>
-                    <input type="text" name="phone" class="sa-form-control" value="{{ old('phone', $school->phone) }}">
+                    <label class="sa-form-label">Admin Actions</label>
+                    <div style="padding: 10px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px solid var(--sa-border); font-size: 13px; color: var(--sa-text-muted);">
+                        Password managed at School level.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Primary and Secondary Phone -->
+            <div class="col-md-6">
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Primary Contact Number</label>
+                    <input type="text" name="primary_phone" class="sa-form-control" value="{{ old('primary_phone', $school->phone) }}">
+                    @error('primary_phone') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Secondary Contact Number</label>
+                    <input type="text" name="secondary_phone" class="sa-form-control" value="{{ old('secondary_phone', $school->secondary_phone) }}">
+                    @error('secondary_phone') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
                 </div>
             </div>
 

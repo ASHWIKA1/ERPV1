@@ -17,6 +17,8 @@
                     @error('school_name') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
                 </div>
             </div>
+
+            <!-- Row 2: Email and Admin Password -->
             <div class="col-md-6">
                 <div class="sa-form-group">
                     <label class="sa-form-label">Email *</label>
@@ -26,18 +28,28 @@
             </div>
             <div class="col-md-6">
                 <div class="sa-form-group">
-                    <label class="sa-form-label">Phone</label>
-                    <input type="text" name="phone" class="sa-form-control" value="{{ old('phone') }}">
-                </div>
-            </div>
-            <div class="col-md-12">
-                <div class="sa-form-group">
                     <label class="sa-form-label">Admin Password *</label>
                     <div style="position: relative;">
-                        <input type="password" name="admin_password" id="admin_password" class="sa-form-control" required placeholder="Set a password for the school admin">
+                        <input type="password" name="admin_password" id="admin_password" class="sa-form-control" required placeholder="Set a password">
                         <i class="fas fa-eye" id="togglePassword" style="position: absolute; right: 15px; top: 12px; cursor: pointer; color: var(--sa-text-muted);"></i>
                     </div>
                     @error('admin_password') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
+                </div>
+            </div>
+
+            <!-- Row 3: Primary and Secondary Phone -->
+            <div class="col-md-6">
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Primary Contact Number</label>
+                    <input type="text" name="primary_phone" class="sa-form-control" value="{{ old('primary_phone') }}">
+                    @error('primary_phone') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sa-form-group">
+                    <label class="sa-form-label">Secondary Contact Number</label>
+                    <input type="text" name="secondary_phone" class="sa-form-control" value="{{ old('secondary_phone') }}">
+                    @error('secondary_phone') <small style="color: var(--sa-danger);">{{ $message }}</small> @enderror
                 </div>
             </div>
 
