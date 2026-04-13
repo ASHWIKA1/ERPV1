@@ -26,7 +26,6 @@ use App\Http\Controllers\SuperAdmin\Analytics\AnalyticsController;
 use App\Http\Controllers\SuperAdmin\Modules\ModuleController;
 use App\Http\Controllers\SuperAdmin\AuditLog\AuditLogController;
 
-/*
 // ============================================
 // Public Geographic AJAX (Bypasses security for dropdown stability)
 // ============================================
