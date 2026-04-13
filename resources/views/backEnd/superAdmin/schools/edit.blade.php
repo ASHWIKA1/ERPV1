@@ -39,9 +39,6 @@
 <div class="sa-card" style="max-width: 700px;">
     <div class="sa-card-header">
         <span class="sa-card-title">Edit School: {{ $school->school_name }}</span>
-        <div style="background: #28a745; color: white; font-size: 14px; font-weight: bold; border-radius: 5px; padding: 2px 10px;">
-            LITESPEED CACHE OVERRIDE V4 (NUCLEAR DEBUG ACTIVE)
-        </div>
         <a href="{{ route('superadmin.school-list') }}" class="sa-btn sa-btn-outline sa-btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
     </div>
     <form action="{{ route('superadmin.school.update', $school->id) }}" method="POST">
@@ -145,83 +142,62 @@
 @endsection
 
 @section('scripts')
-<script src="{{asset('public/backEnd/vendors/js/select2/select2.min.js')}}"></script>
 <script>
-    $(document).ready(function() {
-        console.log("Geographic logic initializing...");
-        
-        // Setup CSRF for all AJAX calls
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        
-        // Helper to initialize Select2
-        function initSelect2(selector) {
-            if ($.fn.select2) {
-                $(selector).select2({
-                    width: '100%',
-                    placeholder: "Search and select..."
-                });
+    // Geographic Location Logic (Vanilla JS)
+    (function() {
+        // Safe Select2 Refresh helper
+        function refreshSelect2Silently(id) {
+            if (window.jQuery && window.jQuery.fn.select2) {
+                window.jQuery('#' + id).select2({ width: '100%', placeholder: "Search and select..." });
             }
         }
 
-        initSelect2('.select2');
+        // The core logic
+        function handleStateChange(stateId) {
+            const citySelect = document.getElementById('city_id');
+            if (!citySelect) return;
 
-        $('#state_id').on('change', function() {
-            var state_id = $(this).val();
-            var citySelect = $('#city_id');
-            
-            if (state_id) {
-                alert("DEBUG: State Selected ID = " + state_id);
-                citySelect.empty().append('<option value="">Loading districts...</option>');
-                if (citySelect.data('select2')) { citySelect.select2('destroy'); }
-                
-                $.ajax({
-                    // Use root-relative URL to avoid CORS/APP_URL mismatch issues
-                    url: "/geo/ajax-get-cities",
-                    type: "GET",
-                    data: { state_id: state_id },
-                    dataType: 'text', // Force text to handle whitespace manually
-                    success: function(rawResponse) {
-                        alert("DEBUG: success! Raw received length: " + String(rawResponse).length);
-                        console.log("Geographic Debug: Received Response", { raw: rawResponse });
-                        
-                        citySelect.empty().append('<option value="">Select District</option>');
-                        let data = [];
-                        
-                        try {
-                            const cleanJson = $.trim(rawResponse);
-                            data = JSON.parse(cleanJson);
-                            alert("DEBUG: JSON parsed successfully. Found " + data.length + " districts.");
-                        } catch (e) {
-                            alert("DEBUG: JSON parse FAILED! " + e.message);
-                            console.error("Geographic Debug: Parse Failed", e);
-                        }
+            if (stateId) {
+                // Show loading state
+                citySelect.innerHTML = '<option value="">Loading districts...</option>';
+                refreshSelect2Silently('city_id');
 
-                        if (data && data.length > 0) {
-                            $.each(data, function(key, value) {
-                                citySelect.append('<option value="' + value.id + '">' + value.name + '</option>');
-                            });
-                        }
-                        initSelect2('#city_id');
-                        citySelect.trigger('change');
-                    },
-                    error: function(xhr, status, error) {
-                        alert("DEBUG: AJAX fail! status: " + status + " error: " + error);
-                        console.error("Geographic Debug: AJAX Error", { status, error, response: xhr.responseText });
-                        if (status !== "abort") {
-                            citySelect.empty().append('<option value="">Error loading</option>');
-                        }
-                    }
-                });
+                // Native Fetch call
+                fetch('/geo/ajax-get-cities?state_id=' + stateId)
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Clear and populate
+                        citySelect.innerHTML = '<option value="">Select District</option>';
+                        data.forEach(city => {
+                            const option = document.createElement('option');
+                            option.value = city.id;
+                            option.textContent = city.name;
+                            citySelect.appendChild(option);
+                        });
+
+                        // Final Sync with UI
+                        refreshSelect2Silently('city_id');
+                    })
+                    .catch(error => {
+                        console.error("Geographic Error:", error);
+                        citySelect.innerHTML = '<option value="">Error loading</option>';
+                        refreshSelect2Silently('city_id');
+                    });
             } else {
-                citySelect.empty().append('<option value="">Select District</option>');
-                if (citySelect.data('select2')) { citySelect.select2('destroy'); }
-                initSelect2('#city_id');
+                citySelect.innerHTML = '<option value="">Select District</option>';
+                refreshSelect2Silently('city_id');
+            }
+        }
+
+        // Attach listener using delegation
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.id === 'state_id') {
+                handleStateChange(e.target.value);
             }
         });
-    });
+    })();
 </script>
 @endsection

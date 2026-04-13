@@ -254,11 +254,7 @@ class SchoolController extends Controller
         $school = $query->firstOrFail();
 
         $states = \Illuminate\Support\Facades\DB::table('sm_states')->where('active_status', 1)->orderBy('name', 'asc')->get();
-        return response()->view('backEnd.superAdmin.schools.edit', compact('school', 'states'))
-                         ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
-                         ->header('Pragma', 'no-cache')
-                         ->header('Expires', 'Sun, 02 Jan 1990 00:00:00 GMT')
-                         ->header('X-LiteSpeed-Purge', 'public, private');
+        return view('backEnd.superAdmin.schools.edit', compact('school', 'states'));
     }
 
     /**
