@@ -125,19 +125,6 @@
                 </div>
             </div>
 
-            <div class="col-md-6">
-                <div class="sa-form-group">
-                    <label class="sa-form-label">Latitude</label>
-                    <input type="text" name="latitude" class="sa-form-control" value="{{ $school->latitude }}" placeholder="e.g. 12.9716">
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="sa-form-group">
-                    <label class="sa-form-label">Longitude</label>
-                    <input type="text" name="longitude" class="sa-form-control" value="{{ $school->longitude }}" placeholder="e.g. 77.5946">
-                </div>
-            </div>
 
             <div class="col-md-12">
                 <div class="sa-form-group">
@@ -189,7 +176,7 @@
                 
                 $.ajax({
                     // Use unique public route to bypass all security blocks
-                    url: "{{ route('public.ajax-get-cities', [], false) }}",
+                    url: "{{ route('public.ajax-get-cities') }}",
                     type: "GET",
                     data: { state_id: state_id },
                     success: function(data) {
