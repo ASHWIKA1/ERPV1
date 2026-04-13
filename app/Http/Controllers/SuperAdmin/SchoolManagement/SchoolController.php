@@ -247,7 +247,12 @@ class SchoolController extends Controller
      */
     public function edit($id)
     {
-        $school = SmSchool::findOrFail($id);
+        $query = SmSchool::where('id', $id);
+        if (session()->has('assigned_school_group_id')) {
+            $query->where('school_group_id', session('assigned_school_group_id'));
+        }
+        $school = $query->firstOrFail();
+
         $states = \Illuminate\Support\Facades\DB::table('sm_states')->where('active_status', 1)->orderBy('name', 'asc')->get();
         return view('backEnd.superAdmin.schools.edit', compact('school', 'states'));
     }
@@ -271,7 +276,11 @@ class SchoolController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $school = SmSchool::findOrFail($id);
+        $query = SmSchool::where('id', $id);
+        if (session()->has('assigned_school_group_id')) {
+            $query->where('school_group_id', session('assigned_school_group_id'));
+        }
+        $school = $query->firstOrFail();
 
         $request->validate([
             'school_name' => 'required|string|max:200',

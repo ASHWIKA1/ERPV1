@@ -152,6 +152,8 @@
         </div>
     </form>
 </div>
+@endsection
+
 @section('scripts')
 <script src="{{asset('public/backEnd/vendors/js/select2/select2.min.js')}}"></script>
 <script>
@@ -215,5 +217,4 @@
         });
     });
 </script>
-@endsection
 @endsection
