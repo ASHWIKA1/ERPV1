@@ -52,8 +52,8 @@
                                     <i class="fas fa-sign-in-alt"></i> Login
                                 </button>
                             </form>
-                            <a href="{{ route('superadmin.school.show', $school->id) }}" class="sa-btn sa-btn-outline sa-btn-sm" title="View Details"><i class="fas fa-eye"></i></a>
-                            <a href="{{ route('superadmin.school.edit', $school->id) }}" class="sa-btn sa-btn-outline sa-btn-sm" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="{{ route('superadmin.school.show', $school->id) }}" class="sa-btn sa-btn-outline sa-btn-sm" title="View Details"><i class="fas fa-eye"></i> View</a>
+                            <a href="{{ route('superadmin.school.edit', $school->id) }}" class="sa-btn sa-btn-outline sa-btn-sm" title="Edit"><i class="fas fa-edit"></i> Edit</a>
                             <form action="{{ route('superadmin.school.toggle-status') }}" method="POST" style="display: inline;">
                                 @csrf
                                 <input type="hidden" name="id" value="{{ $school->id }}">
