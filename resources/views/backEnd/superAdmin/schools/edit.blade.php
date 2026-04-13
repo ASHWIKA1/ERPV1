@@ -39,6 +39,9 @@
 <div class="sa-card" style="max-width: 700px;">
     <div class="sa-card-header">
         <span class="sa-card-title">Edit School: {{ $school->school_name }}</span>
+        <div style="background: #28a745; color: white; font-size: 14px; font-weight: bold; border-radius: 5px; padding: 2px 10px;">
+            LITESPEED CACHE OVERRIDE V4 (NUCLEAR DEBUG ACTIVE)
+        </div>
         <a href="{{ route('superadmin.school-list') }}" class="sa-btn sa-btn-outline sa-btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
     </div>
     <form action="{{ route('superadmin.school.update', $school->id) }}" method="POST">
@@ -171,6 +174,7 @@
             var citySelect = $('#city_id');
             
             if (state_id) {
+                alert("DEBUG: State Selected ID = " + state_id);
                 citySelect.empty().append('<option value="">Loading districts...</option>');
                 if (citySelect.data('select2')) { citySelect.select2('destroy'); }
                 
@@ -181,17 +185,18 @@
                     data: { state_id: state_id },
                     dataType: 'text', // Force text to handle whitespace manually
                     success: function(rawResponse) {
+                        alert("DEBUG: success! Raw received length: " + String(rawResponse).length);
                         console.log("Geographic Debug: Received Response", { raw: rawResponse });
                         
                         citySelect.empty().append('<option value="">Select District</option>');
                         let data = [];
                         
                         try {
-                            // Trim and parse manually to skip any stray server whitespace
                             const cleanJson = $.trim(rawResponse);
                             data = JSON.parse(cleanJson);
-                            console.log("Geographic Debug: Parsed Data", data);
+                            alert("DEBUG: JSON parsed successfully. Found " + data.length + " districts.");
                         } catch (e) {
+                            alert("DEBUG: JSON parse FAILED! " + e.message);
                             console.error("Geographic Debug: Parse Failed", e);
                         }
 
@@ -199,12 +204,12 @@
                             $.each(data, function(key, value) {
                                 citySelect.append('<option value="' + value.id + '">' + value.name + '</option>');
                             });
-                        } else {
-                            console.warn("Geographic Debug: No districts found in response");
                         }
                         initSelect2('#city_id');
+                        citySelect.trigger('change');
                     },
                     error: function(xhr, status, error) {
+                        alert("DEBUG: AJAX fail! status: " + status + " error: " + error);
                         console.error("Geographic Debug: AJAX Error", { status, error, response: xhr.responseText });
                         if (status !== "abort") {
                             citySelect.empty().append('<option value="">Error loading</option>');
