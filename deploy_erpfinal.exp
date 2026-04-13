@@ -1,0 +1,24 @@
+#!/usr/bin/expect -f
+set timeout -1
+set password "Eash@2005"
+set port "65002"
+
+spawn rsync -avzP --delete \
+    -e "ssh -p $port" \
+    --exclude=.env \
+    --exclude=storage \
+    --exclude=uploads \
+    --exclude=public/uploads \
+    --exclude=node_modules \
+    --exclude=.git \
+    --exclude=.DS_Store \
+    "/Users/eash/Downloads/erpfinal/" \
+    "u841409365@193.202.45.164:domains/test-technoprint.online/public_html/erpv2/"
+
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    eof
+}

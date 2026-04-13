@@ -1,0 +1,41 @@
+#!/usr/bin/expect -f
+set timeout -1
+set password "Eash@2005"
+set port "65002"
+
+# 1. Ensure the remote data directory exists
+spawn ssh -p $port u841409365@193.202.45.164 "mkdir -p domains/test-technoprint.online/public_html/erpv2/database/data"
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+}
+
+# 2. Push the exhaustive JSON data
+spawn rsync -avz -e "ssh -p $port" database/data/indian_districts.json u841409365@193.202.45.164:domains/test-technoprint.online/public_html/erpv2/database/data/
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+}
+
+# 3. Push the updated seeder
+spawn rsync -avz -e "ssh -p $port" database/seeders/IndianGeoSeeder.php u841409365@193.202.45.164:domains/test-technoprint.online/public_html/erpv2/database/seeders/
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+}
+
+# 4. Run the seeder
+spawn ssh -p $port u841409365@193.202.45.164 "cd domains/test-technoprint.online/public_html/erpv2 && php artisan db:seed --class=Database\\\\Seeders\\\\IndianGeoSeeder"
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    eof
+}

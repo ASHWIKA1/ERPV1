@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout -1
+set password "Eash@2005"
+set port "65002"
+
+spawn ssh -p $port u841409365@193.202.45.164 "cd domains/test-technoprint.online/public_html/erpv2 && php artisan migrate --force"
+
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    eof
+}

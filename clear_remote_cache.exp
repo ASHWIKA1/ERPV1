@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set timeout 60
+set password "Eash@2005"
+set port "65002"
+set host "u841409365@193.202.45.164"
+set remote_path "domains/test-technoprint.online/public_html/erpv2/"
+
+spawn ssh -p $port $host "cd $remote_path && php artisan cache:clear && php artisan view:clear && php artisan config:clear && php artisan route:clear"
+
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    eof
+}
