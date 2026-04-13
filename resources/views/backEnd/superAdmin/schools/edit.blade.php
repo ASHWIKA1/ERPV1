@@ -181,6 +181,12 @@
                     data: { state_id: state_id },
                     success: function(data) {
                         citySelect.empty().append('<option value="">Select District</option>');
+                        
+                        // Rescue stringified JSON if response has leading whitespace
+                        if (typeof data === 'string') {
+                            try { data = $.parseJSON($.trim(data)); } catch (e) {}
+                        }
+
                         if (data && data.length > 0) {
                             $.each(data, function(key, value) {
                                 citySelect.append('<option value="' + value.id + '">' + value.name + '</option>');
