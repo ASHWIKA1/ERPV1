@@ -175,8 +175,8 @@
                 if (citySelect.data('select2')) { citySelect.select2('destroy'); }
                 
                 $.ajax({
-                    // Use unique public route to bypass all security blocks
-                    url: "{{ route('public.ajax-get-cities') }}",
+                    // Use root-relative URL to avoid CORS/APP_URL mismatch issues
+                    url: "/geo/ajax-get-cities",
                     type: "GET",
                     data: { state_id: state_id },
                     dataType: 'text', // Force text to handle whitespace manually
