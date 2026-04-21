@@ -1,0 +1,33 @@
+# Laravel specific
+/erp/.env
+/erp/vendor/
+/erp/node_modules/
+/erp/public/storage
+/erp/public/hot
+/erp/storage/*.key
+/erp/storage/framework/cache/data/*
+/erp/storage/framework/sessions/*
+/erp/storage/framework/testing/*
+/erp/storage/framework/views/*
+/erp/storage/logs/*
+
+# Backups and temporary files
+/erp/vendor*/
+/erp/temp_*/
+/erp/*.zip
+/erp/*.tar.gz
+/erp/*.rar
+/erp/*.sql
+/erp/.gitignore.bak
+
+# IDE and OS files
+.DS_Store
+/erp/.DS_Store
+/erp/.windsurf/
+.vscode/
+.idea/
+
+# Local deployment scripts that might contain credentials
+# (Adding these just in case, though source code push is the goal)
+*.exp
+*.ps1_backup
