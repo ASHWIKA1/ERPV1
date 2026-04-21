@@ -1,9 +1,9 @@
-## About Infix Edu - The Ultimate Education Management System For School, Institute & Academy 
+## About SAC- The Ultimate Education Management System For School, Institute & Academy 
 
-Managing various administrative tasks in one place is now quite easy and time savior with this INFIX and Give your valued time to your institute that will increase next generation productivity for our society.
+Managing various administrative tasks in one place is now quite easy and time savior and Give your valued time to your institute that will increase next generation productivity for our society.
 
 VIDEO OVERVIEW 
-INFIX has all in one place. You’ll find everything what you are looking into education management system software.
+has all in one place. You’ll find everything what you are looking into education management system software.
 
 
 ## Tons of Features
